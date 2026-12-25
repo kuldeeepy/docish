@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* color-scheme keeps native controls and scrollbars in step with the theme. */
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.51 0.22 27);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.5 0 0);
+  --overlay: oklch(0 0 0 / 30%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.75 0.16 22);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.65 0 0);
+  --overlay: oklch(0 0 0 / 60%);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Tailwind's reset strips these, so the document styles them itself. */
+@layer components {
+  .editor-content {
+    @apply min-h-[60vh] py-6 text-[0.95rem] leading-7 break-words;
+
+    /* The text cursor shows focus well enough; a ring round the page is noise. */
+    &:focus-visible {
+      outline: none;
+    }
+    h1 {
+      @apply mt-8 mb-3 text-3xl font-semibold tracking-tight;
+    }
+    h2 {
+      @apply mt-6 mb-2 text-2xl font-semibold tracking-tight;
+    }
+    h3 {
+      @apply mt-5 mb-2 text-lg font-semibold;
+    }
+    p {
+      @apply my-3;
+    }
+    ul {
+      @apply my-3 list-disc pl-6;
+    }
+    ol {
+      @apply my-3 list-decimal pl-6;
+    }
+    li > p {
+      @apply my-1;
+    }
+    a {
+      @apply underline underline-offset-4;
+    }
+    blockquote {
+      @apply my-4 border-l-2 pl-4 text-muted-foreground;
+    }
+    code {
+      @apply rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.85em];
+    }
+    pre {
+      @apply my-4 overflow-x-auto rounded-md border bg-muted p-3;
+
+      code {
+        @apply bg-transparent p-0;
+      }
+    }
+    hr {
+      @apply my-6;
+    }
+    > :first-child {
+      @apply mt-0;
+    }
+  }
+}
