@@ -1,20 +1,35 @@
 # Architecture note
 
-## Shape
+## System design
 
 One Next.js app holds the interface and the API.
 
-```
-Browser (React + Tiptap)          src/components
-   │  JSON over fetch             src/lib/api-client.ts
-Route handlers                    src/app/api        who are you? is the input well formed?
-   │
-Document service                  src/lib/documents.ts   every permission rule and query
-   │
-Postgres                          src/lib/db.ts      hosted in production, embedded locally
+```mermaid
+flowchart LR
+    UI["Browser<br/>React + Tiptap editor"] -->|JSON| API["API routes<br/>Who are you?<br/>Is the input valid?"]
+    API --> DOC["Document service<br/>Every permission rule"]
+    DOC --> DB[("Postgres<br/>users, documents, shares")]
 ```
 
+| Part | Where |
+|---|---|
+| Interface | `src/components` |
+| API routes | `src/app/api` |
+| Document service | `src/lib/documents.ts` |
+| Database | `src/lib/db.ts`: Neon in production, embedded Postgres locally |
+
 Three tables: `users`, `documents`, and `document_shares` (one row per person per document, with a role).
+
+## User journey
+
+```mermaid
+flowchart LR
+    A["Alice<br/>creates or imports"] --> E["Edits<br/>autosaved"]
+    E --> S["Shares<br/>with Bob"]
+    S -->|as viewer| V["Bob can read"]
+    S -->|as editor| W["Bob can edit"]
+    S -->|not shared| C["Carol sees<br/>not found"]
+```
 
 ## What I prioritized, and why
 
@@ -31,6 +46,19 @@ The brief is wide, so I put depth into one story: *Alice writes or imports a doc
 People without access get "not found", not "forbidden", so the app doesn't reveal that a document exists.
 
 **2. Saving never silently destroys someone's work.** As soon as sharing exists, two people can have the same document open. Each content save names the version it started from, and the database only accepts it if that version is still current. Otherwise the user chooses: save their text as a copy, or load the latest version.
+
+```mermaid
+sequenceDiagram
+    participant A as Alice
+    participant S as Server
+    participant B as Bob
+    Note over A,B: Both open version 1
+    B->>S: Save, based on version 1
+    S-->>B: Saved as version 2
+    A->>S: Save, based on version 1
+    S-->>A: Refused, version 2 exists
+    Note over A: Save as a copy, or load the latest
+```
 
 If a save fails, the text stays on screen with a Retry button. If the user leaves with the browser's Back button, it is kept and restored when they reopen the document in that tab.
 
@@ -67,4 +95,4 @@ If a save fails, the text stays on screen with a Retry button. If the user leave
 
 1. Show who else has the document open, so conflicts become rare.
 2. Version history, which the `version` column already points towards.
-3. Browser tests in CI for the share and conflict flows, which I checked by hand here.
+3. Browser tests in CI for the share and conflict flows, which are checked in a browser but not in CI.
