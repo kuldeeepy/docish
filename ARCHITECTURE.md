@@ -4,12 +4,19 @@
 
 One Next.js app holds the interface and the API.
 
+![System design: browser, API routes, document service, Postgres](diagrams/system-design.png)
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart LR
     UI["Browser<br/>React + Tiptap editor"] -->|JSON| API["API routes<br/>Who are you?<br/>Is the input valid?"]
     API --> DOC["Document service<br/>Every permission rule"]
     DOC --> DB[("Postgres<br/>users, documents, shares")]
 ```
+
+</details>
 
 | Part | Where |
 |---|---|
@@ -22,6 +29,11 @@ Three tables: `users`, `documents`, and `document_shares` (one row per person pe
 
 ## User journey
 
+![User journey: Alice creates, edits and shares with Bob; Carol sees not found](diagrams/user-journey.png)
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 flowchart LR
     A["Alice<br/>creates or imports"] --> E["Edits<br/>autosaved"]
@@ -30,6 +42,8 @@ flowchart LR
     S -->|as editor| W["Bob can edit"]
     S -->|not shared| C["Carol sees<br/>not found"]
 ```
+
+</details>
 
 ## What I prioritized, and why
 
@@ -47,6 +61,11 @@ People without access get "not found", not "forbidden", so the app doesn't revea
 
 **2. Saving never silently destroys someone's work.** As soon as sharing exists, two people can have the same document open. Each content save names the version it started from, and the database only accepts it if that version is still current. Otherwise the user chooses: save their text as a copy, or load the latest version.
 
+![Save conflict: Bob saves first, so the older save from Alice is refused](diagrams/save-conflict.png)
+
+<details>
+<summary>Mermaid source</summary>
+
 ```mermaid
 sequenceDiagram
     participant A as Alice
@@ -59,6 +78,8 @@ sequenceDiagram
     S-->>A: Refused, version 2 exists
     Note over A: Save as a copy, or load the latest
 ```
+
+</details>
 
 If a save fails, the text stays on screen with a Retry button. If the user leaves with the browser's Back button, it is kept and restored when they reopen the document in that tab.
 

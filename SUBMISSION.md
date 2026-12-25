@@ -15,7 +15,7 @@ Paths are for the Drive folder. In the Git repository, `source-code/` is the roo
 |---|---|
 | Source code | `source-code/` (app in `src/`, tests in `tests/`) |
 | Setup and run instructions | `README.md` |
-| Architecture note, with diagrams | `ARCHITECTURE.md` ([view on GitHub](https://github.com/kuldeeepy/docish/blob/main/ARCHITECTURE.md) to see them drawn) |
+| Architecture note, with diagrams | `ARCHITECTURE.md`, images in `diagrams/` |
 | AI workflow note | `AI_WORKFLOW.md` |
 | Video link | `VIDEO_URL.txt` |
 | Screenshots | `screenshots/` |
