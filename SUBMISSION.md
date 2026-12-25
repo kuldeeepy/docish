@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | **Live app** | https://docish.vercel.app |
+| **Git repository** | https://github.com/kuldeeepy/docish |
 | **Walkthrough video** | see `VIDEO_URL.txt` |
 | **Test accounts** | Alice, Bob and Carol, on the login page. No passwords |
 
