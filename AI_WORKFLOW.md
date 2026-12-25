@@ -49,4 +49,6 @@ All of the review bugs had passed the test suite at the time. The first three no
 - **Live site:** permissions, `.md` and `.docx` import, size limits and conflicts rechecked against the deployed app and its real Postgres.
 - **Reliability:** forced save conflicts and failed saves, to confirm no text is lost.
 
+**Demo video:** the screen recording was scripted with Playwright against the live site.
+
 **Not covered:** no automated browser tests, and no load testing.
