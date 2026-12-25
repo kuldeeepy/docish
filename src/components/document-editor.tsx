@@ -11,6 +11,7 @@ import { documentExtensions } from "@/lib/editor-extensions";
 import { canEdit, MAX_TITLE_LENGTH, type DocumentDetail, type User } from "@/lib/types";
 import { EditorToolbar } from "./editor-toolbar";
 import { RoleBadge } from "./role-badge";
+import { LinkIcon } from "./link-icon";
 import { SaveIndicator } from "./save-indicator";
 import { SaveProblemBanner } from "./save-problem-banner";
 import { ShareDialog } from "./share-dialog";
@@ -79,7 +80,9 @@ export function DocumentEditor({ document, draft, currentUser, users }: Props) {
                 void leave();
               }}
             >
-              <ArrowLeft />
+              <LinkIcon>
+                <ArrowLeft />
+              </LinkIcon>
             </Link>
           </Button>
           {canEdit(document.role) ? (

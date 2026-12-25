@@ -19,6 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import type { DocumentSummary } from "@/lib/types";
 
@@ -28,14 +29,17 @@ export function DeleteDocumentButton({ document, onError }: Props) {
   const router = useRouter();
   const menuButton = useRef<HTMLButtonElement>(null);
   const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   async function remove() {
     onError(undefined);
+    setDeleting(true); // stays set until the refreshed list drops this row
     try {
       await api.deleteDocument(document.id);
       router.refresh();
     } catch (cause) {
       onError(errorMessage(cause));
+      setDeleting(false);
     }
   }
 
@@ -49,9 +53,10 @@ export function DeleteDocumentButton({ document, onError }: Props) {
             size="icon"
             // Sits above the row's stretched link.
             className="relative"
+            disabled={deleting}
             aria-label={`Actions for ${document.title}`}
           >
-            <Ellipsis />
+            {deleting ? <Spinner /> : <Ellipsis />}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">

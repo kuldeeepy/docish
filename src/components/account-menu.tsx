@@ -1,6 +1,7 @@
 "use client";
 
 import { LogOut } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,12 +11,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import type { User } from "@/lib/types";
 import { UserAvatar } from "./user-avatar";
 
 export function AccountMenu({ user, onError }: { user: User; onError: (message: string) => void }) {
+  const [leaving, setLeaving] = useState(false);
+
   async function switchUser() {
+    setLeaving(true);
     try {
       await api.signOut();
       // A full load drops every page cached for the previous user.
@@ -23,6 +28,7 @@ export function AccountMenu({ user, onError }: { user: User; onError: (message: 
       window.location.assign("/login");
     } catch (cause) {
       onError(errorMessage(cause));
+      setLeaving(false);
     }
   }
 
@@ -30,7 +36,7 @@ export function AccountMenu({ user, onError }: { user: User; onError: (message: 
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full" aria-label={`Account: ${user.name}`}>
-          <UserAvatar name={user.name} />
+          {leaving ? <Spinner /> : <UserAvatar name={user.name} />}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

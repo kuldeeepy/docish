@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import type { DemoUser } from "@/lib/types";
 import { ROLE_ICONS } from "./role-badge";
 import { UserAvatar } from "./user-avatar";
 
 export function LoginButtons({ users }: { users: DemoUser[] }) {
-  const [busy, setBusy] = useState(false);
+  const [signingIn, setSigningIn] = useState<string>(); // user id
   const [error, setError] = useState<string>();
 
   async function signIn(userId: string) {
-    setBusy(true);
+    setSigningIn(userId);
     setError(undefined);
     try {
       await api.signIn(userId);
@@ -21,7 +22,7 @@ export function LoginButtons({ users }: { users: DemoUser[] }) {
       window.location.assign("/");
     } catch (cause) {
       setError(errorMessage(cause));
-      setBusy(false);
+      setSigningIn(undefined);
     }
   }
 
@@ -32,7 +33,7 @@ export function LoginButtons({ users }: { users: DemoUser[] }) {
           key={user.id}
           variant="outline"
           className="h-auto justify-start gap-3 p-3 text-left whitespace-normal"
-          disabled={busy}
+          disabled={!!signingIn}
           onClick={() => void signIn(user.id)}
         >
           <UserAvatar name={user.name} />
@@ -41,6 +42,7 @@ export function LoginButtons({ users }: { users: DemoUser[] }) {
             <span className="block truncate text-xs font-normal text-muted-foreground">{user.email}</span>
             <Access user={user} />
           </span>
+          {signingIn === user.id && <Spinner className="ml-auto" />}
         </Button>
       ))}
       {error && (

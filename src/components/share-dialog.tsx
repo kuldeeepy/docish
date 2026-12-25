@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import type { Share, ShareRole, User } from "@/lib/types";
 import { UserAvatar } from "./user-avatar";
@@ -93,6 +94,7 @@ export function ShareDialog({ documentId, currentUser, users }: Props) {
 
         <div>
           <h3 className="mb-1 text-xs font-medium text-muted-foreground">People with access</h3>
+          {!shares && busy && <Spinner className="my-2 text-muted-foreground" />}
           {shares?.length === 0 && <p className="py-2 text-muted-foreground">Only you, so far.</p>}
           <ul className="divide-y">
             {shares?.map(({ user, role }) => (

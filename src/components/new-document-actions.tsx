@@ -4,6 +4,7 @@ import { Plus, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import { IMPORT_EXTENSIONS, MAX_IMPORT_BYTES, type DocumentDetail } from "@/lib/types";
 
@@ -12,17 +13,20 @@ const MAX_IMPORT_LABEL = `${MAX_IMPORT_BYTES / (1024 * 1024)} MB`;
 export function NewDocumentActions({ onError }: { onError: (message?: string) => void }) {
   const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"create" | "import">();
 
-  async function createAndOpen(create: () => Promise<{ document: DocumentDetail }>) {
-    setBusy(true);
+  async function createAndOpen(
+    action: "create" | "import",
+    create: () => Promise<{ document: DocumentDetail }>,
+  ) {
+    setBusy(action); // stays set until the new document opens
     onError(undefined);
     try {
       const { document } = await create();
       router.push(`/documents/${document.id}`);
     } catch (cause) {
       onError(errorMessage(cause));
-      setBusy(false);
+      setBusy(undefined);
     }
   }
 
@@ -39,7 +43,7 @@ export function NewDocumentActions({ onError }: { onError: (message?: string) =>
     }
     if (file.size > MAX_IMPORT_BYTES) return onError(`That file is larger than ${MAX_IMPORT_LABEL}.`);
 
-    void createAndOpen(() => api.importDocument(file));
+    void createAndOpen("import", () => api.importDocument(file));
   }
 
   return (
@@ -51,11 +55,11 @@ export function NewDocumentActions({ onError }: { onError: (message?: string) =>
         </p>
       </div>
       <div className="flex gap-2">
-        <Button variant="outline" disabled={busy} onClick={() => fileInput.current?.click()}>
-          <Upload /> Import file
+        <Button variant="outline" disabled={!!busy} onClick={() => fileInput.current?.click()}>
+          {busy === "import" ? <Spinner /> : <Upload />} Import file
         </Button>
-        <Button disabled={busy} onClick={() => void createAndOpen(() => api.createDocument())}>
-          <Plus /> New document
+        <Button disabled={!!busy} onClick={() => void createAndOpen("create", () => api.createDocument())}>
+          {busy === "create" ? <Spinner /> : <Plus />} New document
         </Button>
       </div>
       <input ref={fileInput} type="file" accept={IMPORT_EXTENSIONS.join(",")} onChange={importFile} hidden />

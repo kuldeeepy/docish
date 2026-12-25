@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 import { api, errorMessage } from "@/lib/api-client";
 import type { DocumentDetail, User } from "@/lib/types";
 import { DocumentEditor } from "./document-editor";
@@ -50,6 +51,12 @@ export function DocumentLoader({ documentId, currentUser, users }: Props) {
       </p>
     );
   }
-  if (!loaded) return <p className="p-8 text-center text-sm text-muted-foreground">Loading document…</p>;
+  if (!loaded) {
+    return (
+      <p role="status" className="flex h-dvh items-center justify-center gap-2 text-sm text-muted-foreground">
+        <Spinner /> Loading document…
+      </p>
+    );
+  }
   return <DocumentEditor {...loaded} currentUser={currentUser} users={users} />;
 }
