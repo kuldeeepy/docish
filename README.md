@@ -4,6 +4,8 @@ A lightweight collaborative document editor: write, import, and share documents.
 
 **Live app:** https://docish.vercel.app
 
+**Walkthrough video:** https://www.loom.com/share/7165e568d4644eda8e539cb11cea4938
+
 ![A shared document with the Share dialog open](screenshots/3-share.png)
 
 <details>

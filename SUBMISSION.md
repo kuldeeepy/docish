@@ -4,7 +4,7 @@
 |---|---|
 | **Live app** | https://docish.vercel.app |
 | **Git repository** | https://github.com/kuldeeepy/docish |
-| **Walkthrough video** | see `VIDEO_URL.txt` |
+| **Walkthrough video** | https://www.loom.com/share/7165e568d4644eda8e539cb11cea4938 |
 | **Test accounts** | Alice, Bob and Carol, on the login page. No passwords |
 
 ## What is included

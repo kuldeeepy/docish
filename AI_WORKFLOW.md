@@ -7,7 +7,7 @@ I ran this project as a small team of AI agents. I set the direction and made th
 | Tool | Used for |
 |---|---|
 | Claude Code | Planning, orchestrating agents, code, tests and drafting these notes |
-| Playwright | Driving the app in a real browser, and recording the demo |
+| Playwright | Testing the app in a real browser |
 | [Excalidraw](https://excalidraw.com/#json=-CjvTAK7RDte1YwNl2Q3n,twaWo-4plnlyBd0ySflVRA) and Mermaid | Architecture diagrams |
 
 ## How I set it up
